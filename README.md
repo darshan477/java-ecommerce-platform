@@ -235,10 +235,14 @@ Then open <http://localhost:8080>. The image runs as a non-root user and exposes
 
 ### Option A — Render (Blueprint, recommended)
 
-1. Push this repository to GitHub.
-2. In Render: **New → Blueprint**, pick the repo. `render.yaml` is detected automatically.
-3. Apply. Render builds the Dockerfile and sets a generated `JWT_SECRET`.
-4. Your URL: `https://<service-name>.onrender.com`.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/darshan477/java-ecommerce-platform)
+
+1. Click the button above (or in Render: **New → Blueprint**) and sign in with GitHub.
+2. Pick `darshan477/java-ecommerce-platform`. `render.yaml` is detected automatically — keep the
+   defaults: Docker runtime, free plan, `/api/health` health check and a generated `JWT_SECRET`.
+3. Click **Apply** / **Create**. The first build takes a few minutes.
+4. Your URL: `https://<service-name>.onrender.com`. Free instances sleep after ~15 minutes idle,
+   so the first request afterwards can take up to a minute.
 
 The default profile uses in-memory H2, so the catalogue and orders reset when the free instance restarts.
 For durable data, add a Render PostgreSQL instance and set:
