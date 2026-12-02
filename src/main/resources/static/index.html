@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVerse — Everyday essentials, thoughtfully curated</title>
+    <meta name="description" content="ShopVerse is a demo e-commerce storefront built with Spring Boot 3, JWT authentication and a vanilla JavaScript frontend.">
+    <meta name="theme-color" content="#0b1120">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1120'/%3E%3Cpath d='M11 12V9.5a5 5 0 0 1 10 0V12' stroke='%23a5b4fc' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8.5 12h15l-1.3 11.2a2 2 0 0 1-2 1.8H11.8a2 2 0 0 1-2-1.8L8.5 12Z' fill='%23eef2ff'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0b1120',
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 24px 60px -20px rgba(15, 23, 42, 0.35)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+<!-- ============================ HEADER ============================ -->
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="ShopVerse home">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-white shadow-sm">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6.5 8h11l-1 11.2a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6.5 8Z" stroke-linejoin="round"/>
+                    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="text-lg font-extrabold tracking-tight">Shop<span class="text-brand-600">Verse</span></span>
+        </a>
+
+        <div class="mx-auto hidden w-full max-w-md md:block">
+            <label for="searchInput" class="sr-only">Search products</label>
+            <div class="relative">
+                <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+                </svg>
+                <input id="searchInput" type="search" autocomplete="off" placeholder="Search the collection…"
+                       class="h-10 w-full rounded-xl border border-slate-200 bg-slate-100/70 pl-10 pr-4 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100">
+            </div>
+        </div>
+
+        <div class="ml-auto flex items-center gap-1.5">
+            <button id="ordersButton" type="button" title="My orders" aria-label="My orders"
+                    class="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6 3h12a1 1 0 0 1 1 1v16l-3-2-2 2-2-2-2 2-3-2V4a1 1 0 0 1 1-1Z" stroke-linejoin="round"/>
+                    <path d="M9 8h6M9 12h6" stroke-linecap="round"/>
+                </svg>
+                <span class="hidden lg:inline">Orders</span>
+            </button>
+
+            <button id="adminButton" type="button" title="Admin panel" aria-label="Admin panel"
+                    class="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6L12 3Z" stroke-linejoin="round"/>
+                    <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="hidden lg:inline">Admin</span>
+            </button>
+
+            <div id="authArea" class="flex items-center gap-2"></div>
+
+            <button id="cartButton" type="button" aria-label="Open shopping cart"
+                    class="relative grid h-10 w-10 place-items-center rounded-xl bg-ink text-white transition hover:bg-slate-800">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+                    <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+                <span id="cartCount" class="absolute -right-1.5 -top-1.5 hidden min-w-[20px] rounded-full bg-brand-500 px-1 text-center text-[11px] font-bold leading-5 text-white ring-2 ring-white">0</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="px-4 pb-3 md:hidden">
+        <label for="searchInputMobile" class="sr-only">Search products</label>
+        <div class="relative">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInputMobile" type="search" autocomplete="off" placeholder="Search the collection…"
+                   class="h-10 w-full rounded-xl border border-slate-200 bg-slate-100/70 pl-10 pr-4 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100">
+        </div>
+    </div>
+</header>
+
+<main id="top">
+    <!-- ============================ HERO ============================ -->
+    <section class="relative overflow-hidden bg-ink text-white">
+        <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl"></div>
+
+        <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    New season · 2026
+                </span>
+
+                <h1 class="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                    Everyday essentials,<br>
+                    <span class="bg-gradient-to-r from-brand-200 via-brand-400 to-indigo-300 bg-clip-text text-transparent">thoughtfully curated.</span>
+                </h1>
+
+                <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                    Audio, wearables, home and fitness gear — hand-picked for how you actually live.
+                    Free shipping over $75 and a 30-day return window on everything.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="#catalog"
+                       class="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-ink shadow-soft transition hover:-translate-y-0.5 hover:bg-slate-100">
+                        Shop the collection
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <button id="heroDemoLogin" type="button"
+                            class="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10">
+                        Try the demo account
+                    </button>
+                </div>
+
+                <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Products</dt>
+                        <dd id="heroProductCount" class="mt-1 text-2xl font-bold">—</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Free shipping</dt>
+                        <dd class="mt-1 text-2xl font-bold">$75+</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Returns</dt>
+                        <dd class="mt-1 text-2xl font-bold">30 days</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="relative hidden lg:block">
+                <div class="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-soft">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+                         alt="Aurora wireless headphones on a warm background"
+                         class="h-[420px] w-full object-cover" loading="eager">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-brand-200">Editor's pick</p>
+                            <p class="mt-1 text-xl font-bold">Aurora Wireless Headphones</p>
+                        </div>
+                        <span class="rounded-xl bg-white/95 px-3 py-1.5 text-sm font-bold text-ink">$199.99</span>
+                    </div>
+                </div>
+                <div class="absolute -left-6 top-8 rounded-2xl border border-slate-200 bg-white p-3 text-ink shadow-soft">
+                    <div class="flex items-center gap-2.5">
+                        <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold">Free delivery</p>
+                            <p class="text-xs text-slate-500">On orders over $75</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ CATALOG ============================ -->
+    <section id="catalog" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">The collection</h2>
+                <p id="resultCount" class="mt-1 text-sm text-slate-500">Loading products…</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <label for="sortSelect" class="text-sm font-medium text-slate-500">Sort</label>
+                <select id="sortSelect"
+                        class="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>
+                    <option value="name-asc">Name: A–Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryChips" aria-label="Filter by category">
+            <button type="button" data-category="all"
+                    class="category-chip shrink-0 rounded-full border border-ink bg-ink px-4 py-2 text-sm font-semibold text-white transition">
+                All products
+            </button>
+        </div>
+
+        <div id="productGrid" class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+        <div id="emptyState" class="hidden flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <h3 class="mt-4 text-lg font-bold">No products found</h3>
+            <p class="mt-1 max-w-sm text-sm text-slate-500">Try a different search term or browse another category.</p>
+            <button id="clearFilters" type="button"
+                    class="mt-5 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">
+                Clear filters
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================ VALUE PROPS ============================ -->
+    <section class="border-y border-slate-200 bg-white">
+        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6 lg:px-8">
+            <div class="flex items-start gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7" stroke-linejoin="round"/>
+                        <circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="text-sm font-bold">Fast, tracked delivery</h3>
+                    <p class="mt-0.5 text-sm text-slate-500">Free over $75. Most orders ship within 24 hours.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6L12 3Z" stroke-linejoin="round"/>
+                        <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="text-sm font-bold">Secure checkout</h3>
+                    <p class="mt-0.5 text-sm text-slate-500">JWT-protected orders with server-side stock validation.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 12a8 8 0 1 0 2.3-5.6" stroke-linecap="round"/>
+                        <path d="M4 4v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="text-sm font-bold">30-day returns</h3>
+                    <p class="mt-0.5 text-sm text-slate-500">Changed your mind? Send it back, no questions asked.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-ink text-slate-400">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
+        <div>
+            <div class="flex items-center gap-2.5 text-white">
+                <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/10">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M6.5 8h11l-1 11.2a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6.5 8Z" stroke-linejoin="round"/>
+                        <path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="text-lg font-extrabold tracking-tight">ShopVerse</span>
+            </div>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed">
+                A production-style reference storefront: Spring Boot 3, Spring Security + JWT, JPA, H2/PostgreSQL
+                and a dependency-free vanilla JavaScript UI.
+            </p>
+        </div>
+        <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-slate-300">Shop</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+                <li><a class="transition hover:text-white" href="#catalog">All products</a></li>
+                <li><a class="transition hover:text-white" href="#catalog" data-footer-category="Audio">Audio</a></li>
+                <li><a class="transition hover:text-white" href="#catalog" data-footer-category="Home">Home</a></li>
+                <li><a class="transition hover:text-white" href="#catalog" data-footer-category="Fitness">Fitness</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-slate-300">Demo access</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+                <li><span class="text-slate-300">Shopper:</span> user@example.com / password123</li>
+                <li><span class="text-slate-300">Admin:</span> admin@example.com / admin123</li>
+                <li><a class="transition hover:text-white" href="/api/products">Public product API</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p>© 2026 ShopVerse. Built for demonstration and educational use.</p>
+            <p>Spring Boot 3 · JWT · H2 / PostgreSQL</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================ CART DRAWER ============================ -->
+<div id="cartBackdrop" class="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm" aria-hidden="true"></div>
+
+<aside id="cartDrawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+       aria-label="Shopping cart" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div class="flex items-center gap-2">
+            <h2 class="text-lg font-bold">Your cart</h2>
+            <span id="cartItemCount" class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">0 items</span>
+        </div>
+        <button id="cartClose" type="button" aria-label="Close cart"
+                class="grid h-9 w-9 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4"></div>
+
+    <div id="cartEmpty" class="hidden flex-1 flex-col items-center justify-center px-6 text-center">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+                <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+        </span>
+        <h3 class="mt-4 text-base font-bold">Your cart is empty</h3>
+        <p class="mt-1 text-sm text-slate-500">Add something you love and it will show up here.</p>
+        <button id="cartContinue" type="button"
+                class="mt-5 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">
+            Browse products
+        </button>
+    </div>
+
+    <div id="cartFooter" class="border-t border-slate-200 bg-slate-50 px-5 py-5">
+        <dl class="space-y-2 text-sm">
+            <div class="flex items-center justify-between">
+                <dt class="text-slate-500">Subtotal</dt>
+                <dd id="cartSubtotal" class="font-semibold">$0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+                <dt class="text-slate-500">Shipping</dt>
+                <dd id="cartShipping" class="font-semibold text-emerald-600">Free</dd>
+            </div>
+            <div class="flex items-center justify-between border-t border-slate-200 pt-2 text-base">
+                <dt class="font-bold">Total</dt>
+                <dd id="cartTotal" class="font-extrabold">$0.00</dd>
+            </div>
+        </dl>
+        <button id="checkoutButton" type="button"
+                class="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60">
+            Checkout
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        <p class="mt-3 text-center text-xs text-slate-400">Taxes calculated at checkout · Secure JWT session</p>
+    </div>
+</aside>
+
+<!-- ============================ PRODUCT MODAL ============================ -->
+<div id="productModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="productModal"></div>
+    <div class="overlay-panel relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-soft">
+        <button type="button" data-close="productModal" aria-label="Close product details"
+                class="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:bg-white hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="grid gap-0 sm:grid-cols-2">
+            <div class="relative bg-slate-100">
+                <img id="pmImage" src="" alt="" class="h-64 w-full object-cover sm:h-full sm:min-h-[420px]">
+            </div>
+            <div class="flex flex-col p-6 sm:p-8">
+                <span id="pmCategory" class="w-fit rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-700"></span>
+                <h2 id="pmName" class="mt-3 text-2xl font-extrabold leading-tight tracking-tight"></h2>
+                <p id="pmPrice" class="mt-2 text-2xl font-extrabold text-slate-900"></p>
+                <p id="pmStock" class="mt-2 text-sm font-semibold"></p>
+                <p id="pmDescription" class="mt-4 text-sm leading-relaxed text-slate-600"></p>
+
+                <div class="mt-auto pt-6">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-11 items-center rounded-xl border border-slate-200">
+                            <button id="pmMinus" type="button" aria-label="Decrease quantity"
+                                    class="grid h-full w-10 place-items-center rounded-l-xl text-slate-500 transition hover:bg-slate-100">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14" stroke-linecap="round"/></svg>
+                            </button>
+                            <span id="pmQty" class="w-8 text-center text-sm font-bold">1</span>
+                            <button id="pmPlus" type="button" aria-label="Increase quantity"
+                                    class="grid h-full w-10 place-items-center rounded-r-xl text-slate-500 transition hover:bg-slate-100">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                            </button>
+                        </div>
+                        <button id="pmAdd" type="button"
+                                class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-ink px-4 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                    <p class="mt-3 text-center text-xs text-slate-400">Free shipping over $75 · 30-day returns</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ AUTH MODAL ============================ -->
+<div id="authModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="authModal"></div>
+    <div class="overlay-panel relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-soft">
+        <button type="button" data-close="authModal" aria-label="Close sign in"
+                class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+            </svg>
+        </button>
+
+        <div class="p-6 sm:p-8">
+            <h2 id="authTitle" class="text-2xl font-extrabold tracking-tight">Welcome back</h2>
+            <p class="mt-1 text-sm text-slate-500">Sign in to check out and track your orders.</p>
+
+            <div class="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+                <button id="tabLogin" type="button" class="rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-sm">Sign in</button>
+                <button id="tabRegister" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 transition hover:text-slate-900">Create account</button>
+            </div>
+
+            <div id="authError" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700" role="alert"></div>
+
+            <form id="loginForm" class="mt-5 space-y-4" novalidate>
+                <div>
+                    <label for="loginEmail" class="mb-1.5 block text-sm font-semibold">Email</label>
+                    <input id="loginEmail" type="email" required autocomplete="email" value="user@example.com"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div>
+                    <label for="loginPassword" class="mb-1.5 block text-sm font-semibold">Password</label>
+                    <input id="loginPassword" type="password" required autocomplete="current-password" value="password123"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <button type="submit"
+                        class="flex h-11 w-full items-center justify-center rounded-xl bg-ink text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-60">
+                    Sign in
+                </button>
+            </form>
+
+            <form id="registerForm" class="mt-5 hidden space-y-4" novalidate>
+                <div>
+                    <label for="registerName" class="mb-1.5 block text-sm font-semibold">Full name</label>
+                    <input id="registerName" type="text" required autocomplete="name" placeholder="Ada Lovelace"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div>
+                    <label for="registerEmail" class="mb-1.5 block text-sm font-semibold">Email</label>
+                    <input id="registerEmail" type="email" required autocomplete="email" placeholder="you@example.com"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div>
+                    <label for="registerPassword" class="mb-1.5 block text-sm font-semibold">Password</label>
+                    <input id="registerPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <button type="submit"
+                        class="flex h-11 w-full items-center justify-center rounded-xl bg-ink text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-60">
+                    Create account
+                </button>
+            </form>
+
+            <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Demo shopper</p>
+                        <p class="mt-1 font-mono text-xs text-slate-600">user@example.com</p>
+                        <p class="font-mono text-xs text-slate-600">password123</p>
+                    </div>
+                    <button id="demoLogin" type="button"
+                            class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-100">
+                        Use demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ CHECKOUT MODAL ============================ -->
+<div id="checkoutModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="checkoutModal"></div>
+    <div class="overlay-panel relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-white shadow-soft">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 id="checkoutTitle" class="text-lg font-extrabold">Checkout</h2>
+                <p class="text-xs text-slate-500">Stock and pricing are validated on the server.</p>
+            </div>
+            <button type="button" data-close="checkoutModal" aria-label="Close checkout"
+                    class="grid h-9 w-9 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
+            <form id="checkoutForm" class="space-y-4 p-6" novalidate>
+                <div id="checkoutError" class="hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700" role="alert"></div>
+
+                <div>
+                    <label for="coName" class="mb-1.5 block text-sm font-semibold">Full name</label>
+                    <input id="coName" type="text" required autocomplete="name"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div>
+                    <label for="coAddress" class="mb-1.5 block text-sm font-semibold">Street address</label>
+                    <input id="coAddress" type="text" required autocomplete="street-address" placeholder="221B Baker Street"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="coCity" class="mb-1.5 block text-sm font-semibold">City</label>
+                        <input id="coCity" type="text" required autocomplete="address-level2"
+                               class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                    <div>
+                        <label for="coPostal" class="mb-1.5 block text-sm font-semibold">Postal code</label>
+                        <input id="coPostal" type="text" required autocomplete="postal-code"
+                               class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                </div>
+                <div>
+                    <label for="coPhone" class="mb-1.5 block text-sm font-semibold">Phone</label>
+                    <input id="coPhone" type="tel" required autocomplete="tel" placeholder="+1 555 010 2030"
+                           class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
+                    <p class="font-semibold">Payment</p>
+                    <p class="mt-1 text-slate-500">This is a demo store — no payment is taken. Placing the order reserves the stock and creates a real order record.</p>
+                </div>
+
+                <button id="placeOrder" type="submit"
+                        class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60">
+                    Place order
+                </button>
+            </form>
+
+            <aside class="border-t border-slate-200 bg-slate-50 p-6 lg:border-l lg:border-t-0">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Order summary</h3>
+                <ul id="checkoutItems" class="mt-4 space-y-3"></ul>
+                <dl class="mt-5 space-y-2 border-t border-slate-200 pt-4 text-sm">
+                    <div class="flex items-center justify-between">
+                        <dt class="text-slate-500">Subtotal</dt>
+                        <dd id="coSubtotal" class="font-semibold">$0.00</dd>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <dt class="text-slate-500">Shipping</dt>
+                        <dd id="coShipping" class="font-semibold text-emerald-600">Free</dd>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-200 pt-2 text-base">
+                        <dt class="font-bold">Total</dt>
+                        <dd id="coTotal" class="font-extrabold">$0.00</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ ORDER SUCCESS MODAL ============================ -->
+<div id="successModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="successModal"></div>
+    <div class="overlay-panel relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-8 text-center shadow-soft">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+        <h2 id="successTitle" class="mt-5 text-2xl font-extrabold tracking-tight">Order confirmed</h2>
+        <p class="mt-1 text-sm text-slate-500">Thanks for shopping with ShopVerse. A confirmation has been recorded for your account.</p>
+
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-500">Order number</span>
+                <span id="successOrderNumber" class="font-mono font-bold">—</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-sm">
+                <span class="text-slate-500">Total paid</span>
+                <span id="successTotal" class="font-extrabold">$0.00</span>
+            </div>
+            <ul id="successItems" class="mt-3 space-y-1.5 border-t border-slate-200 pt-3 text-xs text-slate-600"></ul>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-2">
+            <button id="successViewOrders" type="button"
+                    class="h-11 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
+                View orders
+            </button>
+            <button id="successContinue" type="button"
+                    class="h-11 rounded-xl bg-ink text-sm font-bold text-white transition hover:bg-slate-800">
+                Keep shopping
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ ORDERS MODAL ============================ -->
+<div id="ordersModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="ordersModal"></div>
+    <div class="overlay-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white shadow-soft">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 id="ordersTitle" class="text-lg font-extrabold">My orders</h2>
+                <p class="text-xs text-slate-500">Your order history, newest first.</p>
+            </div>
+            <button type="button" data-close="ordersModal" aria-label="Close orders"
+                    class="grid h-9 w-9 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <div id="ordersList" class="flex-1 overflow-y-auto p-6"></div>
+        <div id="ordersEmpty" class="hidden flex-1 flex-col items-center justify-center p-10 text-center">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 3h12a1 1 0 0 1 1 1v16l-3-2-2 2-2-2-2 2-3-2V4a1 1 0 0 1 1-1Z" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <h3 class="mt-4 text-base font-bold">No orders yet</h3>
+            <p class="mt-1 text-sm text-slate-500">Your first order will appear here.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ ADMIN MODAL ============================ -->
+<div id="adminModal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close="adminModal"></div>
+    <div class="overlay-panel relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-soft">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 id="adminTitle" class="text-lg font-extrabold">Catalogue admin</h2>
+                <p class="text-xs text-slate-500">Admin-only endpoints: <code class="font-mono">/api/admin/products</code></p>
+            </div>
+            <button type="button" data-close="adminModal" aria-label="Close admin panel"
+                    class="grid h-9 w-9 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="grid flex-1 gap-0 overflow-y-auto lg:grid-cols-[0.95fr_1.05fr]">
+            <form id="adminForm" class="space-y-3 border-b border-slate-200 p-6 lg:border-b-0 lg:border-r" novalidate>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Add product</h3>
+                <div id="adminError" class="hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700" role="alert"></div>
+
+                <div>
+                    <label for="apName" class="mb-1 block text-xs font-semibold">Name</label>
+                    <input id="apName" type="text" required maxlength="160"
+                           class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="apCategory" class="mb-1 block text-xs font-semibold">Category</label>
+                        <input id="apCategory" type="text" required maxlength="80" placeholder="Audio"
+                               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                    <div>
+                        <label for="apPrice" class="mb-1 block text-xs font-semibold">Price (USD)</label>
+                        <input id="apPrice" type="number" required min="0.01" step="0.01" placeholder="99.00"
+                               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="apStock" class="mb-1 block text-xs font-semibold">Stock</label>
+                        <input id="apStock" type="number" required min="0" step="1" placeholder="25"
+                               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                    <div>
+                        <label for="apImage" class="mb-1 block text-xs font-semibold">Image URL</label>
+                        <input id="apImage" type="url" required placeholder="https://…"
+                               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100">
+                    </div>
+                </div>
+                <div>
+                    <label for="apDescription" class="mb-1 block text-xs font-semibold">Description</label>
+                    <textarea id="apDescription" required rows="3" maxlength="4000"
+                              class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100"></textarea>
+                </div>
+                <button type="submit"
+                        class="flex h-10 w-full items-center justify-center rounded-xl bg-ink text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-60">
+                    Add to catalogue
+                </button>
+            </form>
+
+            <div class="p-6">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Products</h3>
+                <div id="adminProducts" class="mt-3 space-y-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================ TOASTS ============================ -->
+<div id="toastHost" class="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col items-center gap-2 px-4" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
