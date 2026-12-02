@@ -6,7 +6,7 @@ responsive **vanilla JavaScript** storefront served straight from `src/main/reso
 
 Frontend and backend ship as a single deployable JAR / Docker image.
 
-[![CI](https://github.com/OWNER/java-ecommerce-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/java-ecommerce-platform/actions/workflows/ci.yml)
+[![CI](https://github.com/darshan477/java-ecommerce-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/darshan477/java-ecommerce-platform/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-0b1120)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6db33f)
 ![License](https://img.shields.io/badge/use-educational%20demo-4f46e5)
