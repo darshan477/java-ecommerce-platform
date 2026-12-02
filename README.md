@@ -42,7 +42,7 @@ The shopper account has no orders until you place one. The admin account can ope
 
 ## 2. Tech stack
 
-- **Java 21** (source/target 21; works on any JDK 17+ runtime if you lower `java.version`)
+- **Java 21** (source/target 21; requires JDK 21+ to build and run)
 - **Spring Boot 3.5.16** — Spring Web, Spring Data JPA, Spring Security, Bean Validation
 - **JJWT 0.12.6** — HS256 JSON Web Tokens
 - **H2** in-memory for zero-config local runs; **PostgreSQL** driver + `prod` profile included
@@ -57,6 +57,8 @@ The shopper account has no orders until you place one. The admin account can ope
 ```
 java-ecommerce-platform/
 ├── pom.xml
+├── mvnw / mvnw.cmd        # Maven Wrapper — no local Maven install needed
+├── .mvn/wrapper/          # wrapper config (downloads Maven 3.9.16)
 ├── Dockerfile
 ├── .dockerignore
 ├── render.yaml            # Render Blueprint (Docker web service)
@@ -85,21 +87,40 @@ java-ecommerce-platform/
 
 ## 4. Run locally (H2, no database setup)
 
-**Prerequisites:** JDK 21+ and Maven 3.9+.
+**Prerequisites:** JDK 21+ and Git. Maven is optional — the repo ships the **Maven Wrapper**, which
+downloads Maven 3.9.16 on first use.
 
 ```bash
-mvn spring-boot:run
+git clone https://github.com/darshan477/java-ecommerce-platform.git
+cd java-ecommerce-platform
+
+# macOS / Linux
+./mvnw spring-boot:run
+
+# Windows (PowerShell or CMD)
+mvnw.cmd spring-boot:run
 ```
 
 Open **http://localhost:8080**. On first start `DataSeeder` inserts the 12 products and both demo accounts.
+If you already have Maven 3.9+, plain `mvn spring-boot:run` works too.
 
 ```bash
-# build + run the tests
-mvn clean test
+# run the integration tests (17)
+./mvnw test              # Windows: mvnw.cmd test
 
 # build the executable jar
-mvn clean package
+./mvnw package           # Windows: mvnw.cmd package
 java -jar target/ecommerce-platform-1.0.0.jar
+```
+
+> **Windows note:** the wrapper downloads Maven, not Java. Make sure `JAVA_HOME` points at a JDK 21+
+> install (e.g. `C:\Program Files\Java\jdk-21`) or that `java` is on `PATH`.
+
+### Run with Docker instead
+
+```bash
+docker build -t shopverse .
+docker run --rm -p 8080:8080 shopverse
 ```
 
 Useful local endpoints:
