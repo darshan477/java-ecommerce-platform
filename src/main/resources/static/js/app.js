@@ -149,6 +149,10 @@
     function openModal(id) {
         const overlay = $(id);
         if (!overlay) return;
+        if (overlay.hideTimer) {
+            window.clearTimeout(overlay.hideTimer);
+            overlay.hideTimer = null;
+        }
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
         overlay.setAttribute('aria-hidden', 'false');
@@ -161,7 +165,8 @@
         if (!overlay) return;
         overlay.classList.remove('is-open');
         overlay.setAttribute('aria-hidden', 'true');
-        window.setTimeout(() => {
+        overlay.hideTimer = window.setTimeout(() => {
+            overlay.hideTimer = null;
             if (!overlay.classList.contains('is-open')) {
                 overlay.classList.add('hidden');
                 overlay.classList.remove('flex');
@@ -731,6 +736,7 @@
         }
         if (!state.token) {
             state.pendingCheckout = true;
+            closeCart();
             toast('Sign in to complete your order.', 'info');
             openAuth('login');
             return;

@@ -27,6 +27,8 @@ Thumbs.db
 # Logs
 *.log
 logs/
+server.out
+server.err
 
 # Local databases
 *.mv.db
