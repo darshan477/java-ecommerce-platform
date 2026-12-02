@@ -116,6 +116,26 @@ java -jar target/ecommerce-platform-1.0.0.jar
 > **Windows note:** the wrapper downloads Maven, not Java. Make sure `JAVA_HOME` points at a JDK 21+
 > install (e.g. `C:\Program Files\Java\jdk-21`) or that `java` is on `PATH`.
 
+### Option B — run the prebuilt JAR (no Maven, no clone)
+
+Download `ecommerce-platform-1.0.0.jar` from the
+[latest release](https://github.com/darshan477/java-ecommerce-platform/releases/latest), then:
+
+```bash
+java -jar ecommerce-platform-1.0.0.jar
+```
+
+Java 21+ is the only requirement.
+
+### Option C — GitHub Codespaces (nothing installed locally)
+
+1. On the repository, click **Code → Codespaces → Create codespace on main**.
+2. Wait for the container to build (it pre-builds the JAR).
+3. Run `java -jar target/ecommerce-platform-1.0.0.jar` — or `./mvnw spring-boot:run`.
+4. Port **8080** is forwarded automatically; open the preview URL.
+
+The dev container is defined in `.devcontainer/devcontainer.json` (Java 21 + Maven).
+
 ### Run with Docker instead
 
 ```bash
