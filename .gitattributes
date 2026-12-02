@@ -5,3 +5,4 @@
 *.jpg binary
 *.zip binary
 mvnw text eol=lf
+*.cmd text eol=crlf
